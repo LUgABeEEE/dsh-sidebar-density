@@ -402,8 +402,12 @@ test('the icon-mode nav does not let the 0.2.2 unpin button cover the panel', ()
     'the unpin button must be hidden in icon mode so clicking the icon selects the panel',
   )
   assert.ok(
-    ruleOf('html[data-dsd-nav="icons"] nav[class*="panelList"] [class*="panelEntry"]').includes('width:36px'),
-    'each panel entry must be the 36px icon cell',
+    ruleOf('html[data-dsd-nav="icons"] nav[class*="panelList"]').includes('repeat(auto-fit, minmax(36px, 1fr))'),
+    'icon mode must lay the entries out in equal-width grid columns',
+  )
+  assert.ok(
+    ruleOf('html[data-dsd-nav="icons"] nav[class*="panelList"] [class*="panelEntry"]').includes('width:100%'),
+    'each panel entry must fill its grid cell so the grid aligns with both sidebar edges',
   )
 })
 
