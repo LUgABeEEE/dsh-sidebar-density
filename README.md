@@ -5,7 +5,7 @@
 **轻量级侧栏 UI**：把 DSH 左侧栏被"外壳"吃掉的高度还给「工作区」，顺手给整套密度/宽度控制。没有依赖、没有常驻服务、没有构建步骤——一个 `lib/client.js` 加一张注入的样式表；装上是几行 CSS，卸载即完全还原。
 
 
-> **兼容性（v0.1.6）**：`engines.dsh` 放宽到 `>=0.2.0-rc.1 <0.4.0-0`，并实际适配 DSH 0.3.0-rc.2 的侧栏结构：0.3 把 `nav.panelList` 收进 `scrollRegion > scrollArea`，新会话按钮包进 `newSessionRow`。`COLUMN` 锚点因此改为「`_root` 且含 `nav.panelList`（任意深度）」，新会话/品牌行/预设/宽度的选择器也同时覆盖 0.2.2 与 0.3 两种结构。已在 3081 灰度用真实 DSH 0.3.0-rc.2 页面验证：五个折叠开关、compact/comfortable 预设和 narrow/wide 宽度均生效。v0.1.5 修复宽度预设的右边缘溢出：DSH 0.3 给 `_root` 写了内联 `width: 280px`，只改 frame 的 `grid-template-columns` 不够；narrow 时 root 仍 280 会溢出到主区，wide 时又填不满。现在同时把 root 宽度设为 264/320（`!important`）。「导航」图标模式改用等宽网格（`display:grid; repeat(auto-fit, minmax(36px,1fr))`）：面板多时可折成两三行，并且每行铺满侧栏内容宽度，左右边缘与按钮对齐。底栏入口文案是「密度」/Density。
+> **兼容性（v0.1.7）**：`engines.dsh` 放宽到 `>=0.2.0-rc.1 <0.4.0-0`，并实际适配 DSH 0.3.0-rc.2 的侧栏结构：0.3 把 `nav.panelList` 收进 `scrollRegion > scrollArea`，新会话按钮包进 `newSessionRow`。`COLUMN` 锚点因此改为「`_root` 且含 `nav.panelList`（任意深度）」，新会话/品牌行/预设/宽度的选择器也同时覆盖 0.2.2 与 0.3 两种结构。已在 3081 灰度用真实 DSH 0.3.0-rc.2 页面验证：五个折叠开关、compact/comfortable 预设和 narrow/wide 宽度均生效。v0.1.5 修复宽度预设的右边缘溢出：DSH 0.3 给 `_root` 写了内联 `width: 280px`，只改 frame 的 `grid-template-columns` 不够；narrow 时 root 仍 280 会溢出到主区，wide 时又填不满。现在同时把 root 宽度设为 264/320（`!important`）。「导航」图标模式改用等宽网格（`display:grid; repeat(auto-fit, minmax(36px,1fr))`）：面板多时可折成两三行，并且每行铺满侧栏内容宽度，左右边缘与按钮对齐。底栏入口文案是「密度」/Density。v0.1.7 另外修正 HMR 场景：客户端模块热替换时旧 `<style>` 标签可能残留，若继续复用会让新 JS 配旧 CSS；现在每次 apply 都会重写样式表内容。
 
 ## 为什么叫轻量
 
@@ -33,7 +33,7 @@
 
 在 ~840px 的视口里，会话列表只剩 ≈200px ≈ **4.5 行**。装上越多面板型插件，列表越小。
 
-## 这个插件做什么（v0.1.6）
+## 这个插件做什么（v0.1.7）
 
 ### 入口（收纳，不占常驻高度）
 
