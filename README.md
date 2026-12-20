@@ -1,5 +1,7 @@
 # dsh-sidebar-density
 
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+
 **A lightweight sidebar UI for [DSH (DeepSeek Harness)](https://github.com/LUgABeEEE/dsh-main-workspace).** Five fold switches, three density presets and three width presets — one footer row plus a settings section, with no dependencies and no background service. **v0.1.1**
 
 **轻量级侧栏 UI**：把 DSH 左侧栏被"外壳"吃掉的高度还给「工作区」，顺手给整套密度/宽度控制。没有依赖、没有常驻服务、没有构建步骤——一个 `lib/client.js` 加一张注入的样式表；装上是几行 CSS，卸载即完全还原。
